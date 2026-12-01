@@ -125,7 +125,7 @@ function createSplashWindow() {
           }
           h1 {
             margin: 0;
-            font-size: 27px;
+            font-size: 20.25pt;
             line-height: 1;
             font-weight: 800;
             letter-spacing: 0;
@@ -133,7 +133,7 @@ function createSplashWindow() {
           p {
             margin: 0;
             color: rgba(245,245,246,0.7);
-            font-size: 14px;
+            font-size: 10.5pt;
           }
           .loader {
             width: 168px;
