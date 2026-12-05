@@ -17,7 +17,13 @@
   "mac": {
     "category": "public.app-category.utilities",
     "identity": null,
-    "icon": "build/icon.icns"
+    "icon": "build/icon.icns",
+    "extraResources": [
+      {
+        "from": "installer/macos/background.png",
+        "to": "installer-background.png"
+      }
+    ]
   },
   "win": {
     "target": "nsis",
@@ -26,5 +32,28 @@
   "linux": {
     "target": "AppImage",
     "icon": "build/icon.png"
+  },
+  "dmg": {
+    "icon": "build/icon.icns",
+    "backgroundColor": "#f5f7fb",
+    "iconSize": 144,
+    "iconTextSize": 14,
+    "window": {
+      "width": 640,
+      "height": 416
+    },
+    "contents": [
+      {
+        "x": 156,
+        "y": 166,
+        "type": "file"
+      },
+      {
+        "x": 484,
+        "y": 166,
+        "type": "link",
+        "path": "/Applications"
+      }
+    ]
   }
 }
