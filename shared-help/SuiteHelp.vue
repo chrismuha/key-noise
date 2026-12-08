@@ -86,7 +86,14 @@ const reportUrl = computed(() => `mailto:${props.email}?subject=${encodeURICompo
         </section>
         <section v-else-if="page === 'coming'">
           <h2>Coming soon</h2><p>Planned features are not available yet.</p>
-          <article v-for="(item, index) in comingSoon" :key="index"><h3>{{ item.title }}</h3><p>{{ item.description }}</p></article>
+          <article v-for="(item, index) in comingSoon" :key="index">
+            <h3>
+              <slot name="coming-soon-heading" :item="item">
+                {{ item.title }}<template v-if="item.headingNote">{{ ' ' }}<em>{{ item.headingNote }}</em></template>
+              </slot>
+            </h3>
+            <p v-if="item.description">{{ item.description }}</p>
+          </article>
           <p v-if="!comingSoon.length">No upcoming features are currently listed. See the user guide and release notes for available features.</p>
         </section>
         <section v-else>
